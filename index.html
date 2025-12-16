@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive JavaScript Blabla</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap"> 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap">
+    <style>
+        .parts {
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px;
+            box-shadow: 5px 5px 10px rgb(88, 9, 9);
+            background-color: rgb(255, 250, 245);
+        }
+
+        #headertitle, #footertitle, #sectiontitle {
+            font-family: 'Rubik Bubbles', cursive;
+            color: rgb(170, 13, 13);
+            font-size: 40px;
+        }
+
+        body {
+        background-color: #9d0000;
+        background-image: radial-gradient(#ccc 1px, transparent 0);
+        background-size: 20px 20px;
+        }
+
+        .subtitle {
+            font-family: 'DynaPuff', cursive;
+            color: rgb(222, 69, 69);
+            font-size: 30px;
+            font-style: italic;
+        }
+
+        p {
+            font-family: 'Nunito', sans-serif;
+            font-size: 20px;
+            color: #401111;
+            font-weight: 600;
+        }
+
+        button {
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            border: none;
+            background-color: #ba0606;
+            color: white;
+            box-shadow: 3px 3px 5px rgb(153, 153, 153);
+            border: 1px white dotted;
+            transition: all 0.3s, color 0.3s;
+        }
+
+        button:hover {
+            font-size: 16.5px;
+            box-shadow: 2px 2px 4px rgb(102, 102, 102);
+        }
+
+        input {
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            padding: 8px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ba0606;
+            box-shadow: 2px 2px 4px rgb(153, 153, 153);
+        }
+    </style>
+</head>
+<body>
+    <header class="parts">
+        <h1 id="headertitle">Interactive JavaScript Website</h1>
+        <p> This site demonstrates JavaScript</p>
+    </header>
+
+    <section class="parts">
+        <h1 id="sectiontitle"> Try out JavaScript Functions!</h1>
+        <h2 class="subtitle"> Highlight </h2>
+        <button onclick="highlightHeader()">Highlight Header.</button>
+        <button onclick="highlightFooter()">Highlight Footer.</button>
+        <button onclick="highlightClear()">Clear Highlight.</button>
+        <script>
+            function highlightHeader() {
+                document.querySelector("header").style.backgroundColor = "yellow";
+            }
+
+            function highlightFooter() {
+                document.querySelector("footer").style.backgroundColor = "yellow";
+            }
+
+            function highlightClear() {
+                document.querySelector("header").style.backgroundColor = "";
+                document.querySelector("footer").style.backgroundColor = "";
+            }
+        </script>
+
+        <h2 class="subtitle"> Day of the week</h2>
+        <button onclick="showDate()">Click me to display the day of the week.</button>
+        <p id="demo"></p>
+        <script>
+            function showDate() {
+                    const weekday = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+                const d = new Date();
+                let day = weekday[d.getDay()];
+                document.getElementById("demo").innerHTML = day;
+            }
+        </script>
+
+        <h2 class="subtitle"> Calculate the Sum</h2>
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+        <button onclick="calculateSum()">Sum</button>
+        <p id="sumDisplay"></p>
+
+        <script>
+            calculateSum = () => {
+                const num1 = parseFloat(document.getElementById("num1").value);
+                const num2 = parseFloat(document.getElementById("num2").value);
+                if (!isNaN(num1) && !isNaN(num2)) {
+                    const sum = num1 + num2;
+                    document.getElementById("sumDisplay").innerText = `The sum is: ${sum}`;
+                } else {
+                    document.getElementById("sumDisplay").innerText = "Please enter valid numbers";
+                }
+            }   
+        </script>
+    </section>
+    <footer class="parts">
+        <h1 id="footertitle">Footer</h1>
+        <p>Thank you for visiting!</p>
+    </footer>
+</body>
+</html>
